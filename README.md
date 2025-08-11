@@ -20,27 +20,27 @@ Own PQS encryption
 
 ---
 
-# Listening for incoming connection (Server mode)
+Listening for incoming connection (Server mode)
 - python3 pqs_chat.py --listen 0.0.0.0:0000 --password <pass> --nick <name> --stealth
 
-# --listen <IP:port> - Bind to specified IP and port to accept connection
-# --password <string> - Shared session password (PQS key derivation)
-# --nick <string> - Local nickname shown in chat
-# --stealth - Enable packet obfuscation and structure hiding
+- --listen <IP:port> - Bind to specified IP and port to accept connection
+- --password <string> - Shared session password (PQS key derivation)
+- --nick <string> - Local nickname shown in chat
+- --stealth - Enable packet obfuscation and structure hiding
 
 ---
 
-# Connecting to a peer (Client mode)
+Connecting to a peer (Client mode)
 python3 pqs_chat.py --connect 0.0.0.0:0000 --password <pass> --nick <name> --stealth
 
-# --listen <IP:port> - Bind to specified IP and port to accept connection
-# --password <string> - Shared session password (PQS key derivation)
-# --nick <string> - Local nickname shown in chat
-# --stealth - Enable packet obfuscation and structure hiding
+- --listen <IP:port> - Bind to specified IP and port to accept connection
+- --password <string> - Shared session password (PQS key derivation)
+- --nick <string> - Local nickname shown in chat
+- --stealth - Enable packet obfuscation and structure hiding
 
 ---
 
-# Example:
+Example:
 - Server mode: python3 pqs_chat.py --listen 0.0.0.0:7777 --password Test12345 --nick Ivan --stealth
 - Client mode: python3 pqs_chat.py --connect 111.222.33.44:7777 --password Test12345 --nick John --stealth
 
