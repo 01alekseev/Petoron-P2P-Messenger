@@ -16,7 +16,7 @@ Own PQS encryption
 - Message size: Limited only by RAM & MTU — no artificial limits
 - External dependencies: None
 - DPI/blocking resistance: Harder to detect, can be masked
--Autonomy: Fully offline until peers connect
+- Autonomy: Fully offline until peers connect
 
 ---
 
@@ -33,7 +33,7 @@ Listening for incoming connection (Server mode)
 Connecting to a peer (Client mode)
 python3 pqs_chat.py --connect 0.0.0.0:0000 --password <pass> --nick <name> --stealth
 
-- --listen <IP:port> - Bind to specified IP and port to accept connection
+- --connect <IP:port> - Bind to specified IP and port to accept connection
 - --password <string> - Shared session password (PQS key derivation)
 - --nick <string> - Local nickname shown in chat
 - --stealth - Enable packet obfuscation and structure hiding
