@@ -46,4 +46,105 @@ Example:
 
 ---
 
+# pqs_chat_tor.py (26.01.2026)
+
+REQUIREMENTS
+
+Before using the messenger, ensure the following are installed:
+
+- Python 3.8+
+- Tor (system Tor daemon or `tor` binary)
+- PySocks (required only for Tor client)
+
+Install PySocks:
+pip install PySocks
+
+
+Tor is used in two different roles:
+
+- Server side: Tor acts as a Hidden Service gateway
+- Client side: Tor acts as a SOCKS5 proxy
+
+The application pqs_chat_tor.py itself uses Tor only on the client side,
+via a SOCKS5 proxy (default: 127.0.0.1:9050).
+
+
+---
+## CONNECTING VIA TOR (.ONION CLIENT MODE)
+
+Used ONLY on the client side.
+Requires running Tor with a SOCKS5 listener.
+
+Command:
+```bash
+python3 pqs_chat_tor.py --connect <ONION_ADDRESS>:PORT --password <pass> --nick <name> --stealth --tor
+```
+
+Options:
+- --connect <onion:port>  Connect to Tor Hidden Service
+- --tor                  Force SOCKS5 (Tor) connection
+- --password <string>    Shared session password
+- --nick <string>        Local nickname
+- --stealth              Enable obfuscation and noise padding
+
+--tor is required when connecting to .onion addresses,
+as .onion resolution is only possible via Tor SOCKS5.
+
+---
+## EXAMPLE (TOR HIDDEN SERVICE SETUP)
+
+
+SERVER (clearnet, unchanged):
+```bash
+python3 pqs_chat.py --listen 0.0.0.0:40444 --password Test12345 --nick Ivan --stealth
+```
+
+## TOR CONFIGURATION (torrc):
+```bash
+DataDirectory /Users/user/.tor
+
+SocksPort 127.0.0.1:9050
+
+HiddenServiceDir /Users/user/petoron_service
+HiddenServicePort 5000 127.0.0.1:40444
+```
+SocksPort is required for Tor client connections.
+
+HiddenServicePort is required only on the server side.
+pqs_chat_tor.py connects to .onion services exclusively via SOCKS5.
+
+
+START TOR:
+```bash
+tor -f torrc
+```
+or
+```bash
+tor -f /path/to/torrc
+```
+
+GET ONION ADDRESS:
+```bash
+cat /Users/user/petoron_service/hostname
+```
+
+CLIENT (TOR):
+```bash
+python3 pqs_chat_tor.py --connect abcd1234example.onion:5000 --password Test12345 --nick John --stealth --tor
+```
+
+---
+## ARCHITECTURE NOTES
+
+pqs_chat.py
+- Plain TCP server and direct client
+
+pqs_chat_tor.py
+- Tor/SOCKS5 client only
+
+Server code is NOT modified for Tor.
+Tor handles routing and anonymity externally.
+
+---
+
 Licensed under the Petoron P2P Messenger Fair Use License by Ivan Alekseev | Petoron
